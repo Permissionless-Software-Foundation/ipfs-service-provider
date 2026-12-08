@@ -77,7 +77,6 @@ class Wallet {
       await this.bchWallet.walletInfoPromise
       console.log('BCH wallet initialized.')
       console.log(`Wallet address: ${this.bchWallet.walletInfo.cashAddress}`)
-      console.log(`Wallet mnemonic: ${this.bchWallet.walletInfo.mnemonic}`)
 
       return this.bchWallet
     } catch (err) {
