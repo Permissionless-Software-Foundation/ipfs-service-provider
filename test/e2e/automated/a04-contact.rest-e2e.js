@@ -43,7 +43,7 @@ describe('Contact', () => {
         assert(false, 'Unexpected result')
       } catch (err) {
         assert.equal(err.response.status, 422)
-        assert.include(err.response.data, "Property 'email' must be a string!")
+        assert.include(err.response.data.message, "Property 'email' must be a string!")
       }
     })
 
@@ -68,7 +68,7 @@ describe('Contact', () => {
       } catch (err) {
         assert.equal(err.response.status, 422)
         assert.include(
-          err.response.data,
+          err.response.data.message,
           "Property 'formMessage' must be a string!"
         )
       }
@@ -97,7 +97,7 @@ describe('Contact', () => {
       } catch (err) {
         assert.equal(err.response.status, 422)
         assert.include(
-          err.response.data,
+          err.response.data.message,
           "Property 'emailList' must be a array of emails!"
         )
       }
@@ -126,7 +126,7 @@ describe('Contact', () => {
       } catch (err) {
         assert.equal(err.response.status, 422)
         assert.include(
-          err.response.data,
+          err.response.data.message,
           "Property 'emailList' must be a array of emails!"
         )
       }
