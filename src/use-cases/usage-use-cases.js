@@ -205,7 +205,7 @@ function usageMiddleware () {
       restCalls.push(reqObj)
     } catch (err) {
       ctx.status = err.status || 500
-      ctx.body = err.message
+      ctx.body = { success: false, status: ctx.status, message: err.message }
       ctx.app.emit('error', err, ctx)
     }
   }

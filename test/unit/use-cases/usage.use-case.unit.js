@@ -252,6 +252,13 @@ describe('#usage-use-case', () => {
         assert.equal(error.message, 'uut error')
         assert.equal(ctx.status, 500)
         assert.equal(restCalls.length, 0)
+
+        // The error body must be a JSON envelope, not plain text.
+        assert.deepEqual(ctx.body, {
+          success: false,
+          status: 500,
+          message: 'uut error'
+        })
       }
     })
   })
