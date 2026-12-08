@@ -86,7 +86,7 @@ if (!config.noMongo) {
         } catch (err) {
           // console.log('err', err)
           assert.equal(err.response.status, 422)
-          assert.include(err.response.data, "Property 'email' must be a string")
+          assert.include(err.response.data.message, "Property 'email' must be a string")
         }
       })
 
@@ -107,7 +107,7 @@ if (!config.noMongo) {
         } catch (err) {
           assert.equal(err.response.status, 422)
           assert.include(
-            err.response.data,
+            err.response.data.message,
             "Property 'password' must be a string"
           )
         }
@@ -132,7 +132,7 @@ if (!config.noMongo) {
         } catch (err) {
           // console.log(err)
           assert.equal(err.response.status, 422)
-          assert.include(err.response.data, "Property 'name' must be a string")
+          assert.include(err.response.data.message, "Property 'name' must be a string")
         }
       })
 
@@ -418,7 +418,7 @@ if (!config.noMongo) {
         } catch (err) {
           assert.equal(err.response.status, 422)
           assert.include(
-            err.response.data,
+            err.response.data.message,
             "Property 'type' can only be changed by Admin user"
           )
         }
@@ -471,7 +471,7 @@ if (!config.noMongo) {
           await axios(options)
         } catch (error) {
           assert.equal(error.response.status, 422)
-          assert.include(error.response.data, "Property 'name' must be a string!")
+          assert.include(error.response.data.message, "Property 'name' must be a string!")
         }
       })
 
@@ -500,7 +500,7 @@ if (!config.noMongo) {
         } catch (err) {
           assert.equal(err.response.status, 422)
           assert.include(
-            err.response.data,
+            err.response.data.message,
             "Property 'password' must be a string!"
           )
         }
@@ -528,7 +528,7 @@ if (!config.noMongo) {
           assert.equal(true, false, 'Unexpected behavior')
         } catch (err) {
           assert.equal(err.response.status, 422)
-          assert.include(err.response.data, "Property 'email' must be a string!")
+          assert.include(err.response.data.message, "Property 'email' must be a string!")
         }
       })
 
@@ -556,7 +556,7 @@ if (!config.noMongo) {
           await axios(options)
         } catch (err) {
           assert.equal(err.response.status, 422)
-          assert.include(err.response.data, "Property 'type' must be a string!")
+          assert.include(err.response.data.message, "Property 'type' must be a string!")
         }
       })
 
